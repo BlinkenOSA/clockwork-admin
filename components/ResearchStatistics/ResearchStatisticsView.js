@@ -16,6 +16,11 @@ const ResearchersVisits = dynamic(
 	{ ssr: false }
 );
 
+const ResearchersCountries = dynamic(
+	() => import('./parts/ResearchersCountries'),
+	{ ssr: false }
+);
+
 const ResearchersRequests = dynamic(
 	() => import('./parts/ResearchersRequests'),
 	{ ssr: false }
@@ -39,6 +44,8 @@ const ResearchStatisticsView = () => {
 			switch (view) {
 				case 'researchers':
 					return 'Researchers'
+				case 'countries':
+					return 'Countries';
 				case 'visits':
 					return 'Visits';
 				case 'requests':
@@ -69,6 +76,8 @@ const ResearchStatisticsView = () => {
 		switch (view) {
 			case 'researchers':
 				return <ResearchersStatistics params={getParams()} />;
+			case 'countries':
+				return <ResearchersCountries params={getParams()} />;
 			case 'visits':
 				return <ResearchersVisits params={getParams()} />;
 			case 'requests':
@@ -87,6 +96,7 @@ const ResearchStatisticsView = () => {
 	const viewChange = () => (
 		<Radio.Group defaultValue="researchers" buttonStyle="solid" size={'small'} onChange={onChange}>
 			<Radio.Button value="researchers">Researchers</Radio.Button>
+			<Radio.Button value="countries">Countries</Radio.Button>
 			<Radio.Button value="visits">Visits</Radio.Button>
 			<Radio.Button value="requests">Requests</Radio.Button>
 			<Radio.Button value="popularity">Popular collections</Radio.Button>
