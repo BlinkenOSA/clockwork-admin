@@ -64,7 +64,13 @@ const ResearchersCountries = ({params}) => {
                     bordered={true}
                     loading={loading}
                     size="small"
-                    pagination={false}
+                    pagination={{
+                        defaultPageSize: 10,
+                        showQuickJumper: true,
+                        showSizeChanger: true,
+                        pageSizeOptions: ['10', '20', '30', '50', '100'],
+                        showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} countries`,
+                    }}
                     rowKey="country"
                     dataSource={countries}
                     columns={columns}
