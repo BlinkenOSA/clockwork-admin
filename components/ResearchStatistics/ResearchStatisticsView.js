@@ -1,6 +1,6 @@
 import {Card, Radio} from "antd";
 import React, {useState} from "react";
-import { DatePicker, Space } from 'antd';
+import { DatePicker } from 'antd';
 import style from "./ResearchStatisticsView.module.scss";
 import dynamic from "next/dynamic";
 
@@ -34,6 +34,7 @@ const PopularCollections = dynamic(
 const ResearchStatisticsView = () => {
 	const [view, setView] = useState('researchers');
 	const [dateFilter, setDateFilter] = useState({start: null, end: null});
+	const [affiliation, setAffiliation] = useState('all');
 
 	const handleDateFilterChange = (date, dateString) => {
 		setDateFilter({ start: dateString[0], end: dateString[1] });
@@ -61,6 +62,18 @@ const ResearchStatisticsView = () => {
 			<div className={style.TitleText}>
 				<span className={style.MainTitleText}>{getMainTitle()}</span>
 				<RangePicker onChange={handleDateFilterChange} />
+				<Radio.Group
+					name="researcher-affiliation"
+					role="radiogroup"
+					aria-label="Researcher affiliation"
+					value={affiliation}
+					buttonStyle="solid"
+					onChange={(event) => setAffiliation(event.target.value)}
+				>
+					<Radio.Button value="all">All</Radio.Button>
+					<Radio.Button value="ceu">CEU</Radio.Button>
+					<Radio.Button value="non_ceu">Non-CEU</Radio.Button>
+				</Radio.Group>
 			</div>
 		)
 	};
@@ -68,7 +81,8 @@ const ResearchStatisticsView = () => {
 	const getParams = () => {
 		return {
 			date_from: dateFilter.start,
-			date_to: dateFilter.end
+			date_to: dateFilter.end,
+			affiliation
 		}
 	}
 
