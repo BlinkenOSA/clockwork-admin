@@ -2,6 +2,9 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Alert, Button, Form, Col, Input} from "antd";
 import {post} from "../../../../utils/api";
 
+// Temporarily hidden while the barcode generation workflow is reviewed.
+const barcodeGenerationEnabled = false;
+
 export const BarcodeForm = ({form, readOnly, formLoading, onGeneratingChange}) => {
   const [generating, setGenerating] = useState(false);
   const [generationError, setGenerationError] = useState(undefined);
@@ -74,7 +77,7 @@ export const BarcodeForm = ({form, readOnly, formLoading, onGeneratingChange}) =
       <Col xs={24} style={{textAlign: 'center'}}>
         <img src={'/images/barcode.png'} alt="Logo" style={{width: '50%'}} />
       </Col>
-      {!readOnly && <Col xs={24}>
+      {barcodeGenerationEnabled && !readOnly && <Col xs={24}>
         <Form.Item>
           <Button htmlType="button" onClick={generateBarcode} loading={generating} disabled={formLoading}>
             Generate next barcode
