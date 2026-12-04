@@ -2,7 +2,6 @@ import React from 'react'
 import AppLayout from "../../../components/Layout/Layout";
 import Head from "next/head";
 import Breadcrumbs from "../../../components/Layout/Breadcrumbs";
-import {Card} from "antd";
 import ResearchersVisitsTable from "../../../components/Tables/ResearchersVisitsTable";
 
 export default function ResearchersVisits() {
@@ -16,7 +15,7 @@ export default function ResearchersVisits() {
       <Head>
         <title>AMS - Archival Management System - Researcher Visits</title>
       </Head>
-      <Breadcrumbs module={'researchers'} breadcrumbData={breadcrumbData} />
+      <Breadcrumbs module={'researcher-visits'} breadcrumbData={breadcrumbData} />
       <ResearchersVisitsTable />
     </AppLayout>
   )

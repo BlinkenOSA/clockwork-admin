@@ -1,0 +1,11 @@
+.TitleText {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .MainTitleText {
+    width: 140px;
+    flex-shrink: 0;
+  }
+}
