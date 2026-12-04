@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import {Form, Row, Col, Button, Input, Divider} from 'antd';
 import style from './Forms.module.css';
 import {CarrierTypeForm} from "./fields/CarrierTypeForm";
@@ -32,6 +32,7 @@ import AuditLog from "./auditLog/AuditLog";
 import DigitalVersionsTable from "./fields/containers/DigitalVersionsTable";
 
 export const PopupForm = ({api, preCreateAPI, selectedRecord, module, type, field, label, hasMerge=true, onClose}) => {
+  const [barcodeGenerating, setBarcodeGenerating] = useState(false);
   const afterFinish = (data) => {
     onClose(data);
   };
@@ -82,7 +83,7 @@ export const PopupForm = ({api, preCreateAPI, selectedRecord, module, type, fiel
       case 'isaar':
         return <IsaarForm form={form} onActiveTabChange={() => {}} />;
       case 'barcode':
-        return <BarcodeForm form={form} />;
+        return <BarcodeForm form={form} readOnly={readOnly} formLoading={formLoading} onGeneratingChange={setBarcodeGenerating} />;
       case 'container':
         return <ContainerForm form={form} />;
       case 'extent_unit':
@@ -206,6 +207,7 @@ export const PopupForm = ({api, preCreateAPI, selectedRecord, module, type, fiel
                   type !== 'view' &&
                   <Button
                       loading={formLoading}
+                      disabled={barcodeGenerating}
                       type={'primary'}
                       htmlType={'submit'}
                   >
