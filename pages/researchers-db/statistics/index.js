@@ -15,7 +15,7 @@ export default function ResearchersVisits() {
       <Head>
         <title>AMS - Archival Management System - Research Statistics</title>
       </Head>
-      <Breadcrumbs module={'researchers'} breadcrumbData={breadcrumbData} />
+      <Breadcrumbs module={'researchers-stats'} breadcrumbData={breadcrumbData} />
       <ResearchStatisticsView />
     </AppLayout>
   )

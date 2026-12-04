@@ -16,7 +16,7 @@ export default function DigitalRequestsList() {
       <Head>
         <title>AMS - Archival Management System - Digital Requests</title>
       </Head>
-      <Breadcrumbs module={'requests'} breadcrumbData={breadcrumbData} />
+      <Breadcrumbs module={'requests-digital'} breadcrumbData={breadcrumbData} />
       <Card size="small" style={{marginBottom: '10px'}}>
         <RequestTableDigital />
       </Card>

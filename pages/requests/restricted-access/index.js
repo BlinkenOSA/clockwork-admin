@@ -17,7 +17,7 @@ export default function RestrictedAccess() {
       <Head>
         <title>AMS - Archival Management System - Restricted Access</title>
       </Head>
-      <Breadcrumbs module={'requests'} breadcrumbData={breadcrumbData} />
+      <Breadcrumbs module={'requests-restricted'} breadcrumbData={breadcrumbData} />
       <Card size="small" style={{marginBottom: '10px'}}>
         <RestrictedRequestsTable />
       </Card>
