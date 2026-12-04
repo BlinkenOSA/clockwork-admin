@@ -21,11 +21,17 @@ export const BarcodeForm = ({form, readOnly, formLoading, onGeneratingChange}) =
       setRemainingSeconds(Math.ceil(remaining / 1000));
       if (remaining > 0) {
         timer = setTimeout(updateCountdown, Math.min(1000, remaining));
+      } else if (form.getFieldValue('barcode_reservation_token') === reservation.token) {
+        form.setFieldsValue({
+          barcode: '',
+          barcode_repeat: '',
+          barcode_reservation_token: undefined,
+        });
       }
     };
     updateCountdown();
     return () => clearTimeout(timer);
-  }, [reservation]);
+  }, [form, reservation]);
 
   const clearReservation = () => {
     form.setFieldsValue({barcode_reservation_token: undefined});
@@ -51,6 +57,7 @@ export const BarcodeForm = ({form, readOnly, formLoading, onGeneratingChange}) =
       setRemainingSeconds(Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000)));
       setReservation({
         barcode: data.barcode,
+        token: data.barcode_reservation_token,
         expiresAt,
       });
     } catch (error) {
